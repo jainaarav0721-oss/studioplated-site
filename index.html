@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudioPlated — Custom Number Plates for Room Décor</title>
+  <meta name="description"
+    content="Order personalised number plates for your bedroom, studio, or man cave. Starting ₹899 + shipping. Any text, any style. Order and pay securely online." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Anton&family=Bebas+Neue&family=Rajdhani:wght@600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 700;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ── Number plate base ── */
+    .plate {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 7px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3);
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    /* Classic white */
+    .plate-white {
+      background: #f4f2ec;
+      border: 3px solid #1a1a1a;
+    }
+
+    .plate-white .ind {
+      background: #003090;
+      color: white;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 9px;
+      letter-spacing: 0.5px;
+      padding: 5px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      align-self: stretch;
+      border-right: 2px solid #1a1a1a;
+      line-height: 1.3;
+    }
+
+    .plate-white .pt {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      color: #111;
+      letter-spacing: 5px;
+      padding: 10px 18px;
+      line-height: 1;
+    }
+
+    /* Midnight black */
+    .plate-black {
+      background: #111;
+      border: 3px solid #444;
+    }
+
+    .plate-black .pt {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      color: #FFD700;
+      letter-spacing: 5px;
+      padding: 10px 22px;
+      line-height: 1;
+    }
+
+    /* Vintage amber */
+    .plate-vintage {
+      background: #c8860a;
+      border: 4px solid #8b5e0a;
+      position: relative;
+    }
+
+    .plate-vintage::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .plate-vintage .pt {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      color: #1a0800;
+      letter-spacing: 5px;
+      padding: 10px 22px;
+      line-height: 1;
+    }
+
+    /* Royal navy */
+    .plate-navy {
+      background: #0f1e3d;
+      border: 3px solid #1e3a6e;
+    }
+
+    .plate-navy .pt {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      color: #FFD700;
+      letter-spacing: 5px;
+      padding: 10px 22px;
+      line-height: 1;
+      text-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+    }
+
+    /* Arizona red */
+    .plate-red {
+      background: #b91c1c;
+      border: 4px solid #7f1d1d;
+    }
+
+    .plate-red .pt {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      color: #f5f5f5;
+      letter-spacing: 5px;
+      padding: 10px 22px;
+      line-height: 1;
+    }
+
+    /* Florida teal */
+    .plate-teal {
+      background: #0d6b8a;
+      border: 3px solid #084f66;
+    }
+
+    .plate-teal .pt {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      color: #e8e8e8;
+      letter-spacing: 5px;
+      padding: 10px 22px;
+      line-height: 1;
+    }
+
+    /* Yellow classic */
+    .plate-yellow {
+      background: #eab308;
+      border: 3px solid #a16207;
+    }
+
+    .plate-yellow .pt {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      color: #1a1a1a;
+      letter-spacing: 5px;
+      padding: 10px 22px;
+      line-height: 1;
+    }
+
+    /* Forest green */
+    .plate-green {
+      background: #166534;
+      border: 3px solid #14532d;
+    }
+
+    .plate-green .pt {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      color: #f0fdf4;
+      letter-spacing: 5px;
+      padding: 10px 22px;
+      line-height: 1;
+    }
+
+    /* Burnt orange */
+    .plate-orange {
+      background: #c2410c;
+      border: 3px solid #9a3412;
+    }
+
+    .plate-orange .pt {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      color: #fff7ed;
+      letter-spacing: 5px;
+      padding: 10px 22px;
+      line-height: 1;
+    }
+
+    /* ── Grain texture (subtle, adds depth/premium feel) ── */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.035;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+      background-size: 180px 180px;
+    }
+
+    /* ── Nav on scroll ── */
+    nav {
+      transition: box-shadow 0.35s ease, background-color 0.35s ease;
+    }
+
+    nav.nav-scrolled {
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      background-color: rgba(13, 13, 13, 0.98) !important;
+    }
+
+    /* ── Hero plate 3D tilt (desktop, pointer:fine only — see script) ── */
+    #hero-tilt-wrap {
+      perspective: 1200px;
+    }
+
+    #hero-tilt-target {
+      transform: rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ── Hero plate shine sweep ── */
+    #hp-plate {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hp-plate::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 35%;
+      height: 220%;
+      background: linear-gradient(75deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transform: rotate(10deg);
+      animation: plate-shine 6s ease-in-out infinite;
+      animation-delay: 1.6s;
+      pointer-events: none;
+    }
+
+    @keyframes plate-shine {
+
+      0%,
+      18% {
+        left: -60%;
+      }
+
+      42%,
+      100% {
+        left: 140%;
+      }
+    }
+
+    /* ── Scroll reveal (applied to section headers / cards throughout the page) ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-group>*:nth-child(1) {
+      transition-delay: 0s;
+    }
+
+    .reveal-group>*:nth-child(2) {
+      transition-delay: 0.08s;
+    }
+
+    .reveal-group>*:nth-child(3) {
+      transition-delay: 0.16s;
+    }
+
+    .reveal-group>*:nth-child(4) {
+      transition-delay: 0.24s;
+    }
+
+    .reveal-group>*:nth-child(5) {
+      transition-delay: 0.32s;
+    }
+
+    .reveal-group>*:nth-child(6) {
+      transition-delay: 0.4s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .reveal,
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      #hp-plate::before,
+      .plate-float {
+        animation: none;
+      }
+    }
+
+    /* ── Floating hero animation ── */
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-1.5deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(-1.5deg);
+      }
+    }
+
+    .plate-float {
+      animation: float 3.8s ease-in-out infinite;
+    }
+
+    /* ── Hero scroll cue ── */
+    @keyframes scroll-bob {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.6;
+      }
+
+      50% {
+        transform: translateY(6px);
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #hero-scroll-arrow {
+        animation: none;
+      }
+    }
+
+    /* ── Ticker ── */
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .ticker-inner {
+      display: flex;
+      width: max-content;
+      animation: ticker 30s linear infinite;
+    }
+
+    /* ── WhatsApp button ── */
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      font-weight: 700;
+      border-radius: 50px;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 32px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(37, 211, 102, 0.5);
+      background: #1ebe5d;
+    }
+
+    #hero-customise-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 24px 65px rgba(255, 215, 0, 0.6), 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ── Gold gradient text ── */
+    .text-gold {
+      background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Dot grid ── */
+    .dot-grid {
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* ── Style card ── */
+    .style-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .style-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* ── FAQ accordion ── */
+    details summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-icon {
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+
+    /* ── Hero background orbs ── */
+    @keyframes orb-drift-a {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(35px, -25px) scale(1.06);
+      }
+    }
+
+    @keyframes orb-drift-b {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(-45px, 30px) scale(0.94);
+      }
+    }
+
+    @keyframes orb-drift-c {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      33% {
+        transform: translate(20px, 15px);
+      }
+
+      66% {
+        transform: translate(-20px, -10px);
+      }
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(90px);
+    }
+
+    .hero-orb-gold {
+      width: 750px;
+      height: 750px;
+      background: radial-gradient(circle, rgba(255, 200, 30, 0.1) 0%, transparent 70%);
+      top: -250px;
+      left: -120px;
+      animation: orb-drift-a 16s ease-in-out infinite;
+    }
+
+    .hero-orb-blue {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(60, 120, 255, 0.08) 0%, transparent 70%);
+      top: -60px;
+      right: -100px;
+      animation: orb-drift-b 20s ease-in-out infinite;
+    }
+
+    .hero-orb-red {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(200, 40, 40, 0.06) 0%, transparent 70%);
+      bottom: -80px;
+      left: 35%;
+      animation: orb-drift-c 25s ease-in-out infinite;
+    }
+
+    /* ── StudioPlated nav logo animations ── */
+    @keyframes brand-zoom-in {
+      from {
+        opacity: 0;
+        transform: scale(0.55) translateY(5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes brand-float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes icon-pop {
+      0% {
+        opacity: 0;
+        transform: scale(0) rotate(-15deg);
+      }
+
+      70% {
+        transform: scale(1.18) rotate(4deg);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    .brand-icon {
+      animation: icon-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s both;
+    }
+
+    .brand-name {
+      animation: brand-zoom-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both,
+        brand-float 3.6s ease-in-out 0.75s infinite;
+    }
+
+    /* ── Hero entrance animations ── */
+    @keyframes zoom-reveal {
+      from {
+        opacity: 0;
+        transform: scale(0.84);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes headline-zoom {
+      from {
+        opacity: 0;
+        transform: scale(0.72) translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes plate-spring-in {
+      0% {
+        opacity: 0;
+        transform: scale(0.82) translateY(40px);
+      }
+
+      65% {
+        transform: scale(1.03) translateY(-5px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Elements start invisible; JS adds .js-anim class to html to trigger staggered reveals */
+    .js-anim .anim-in {
+      opacity: 0;
+    }
+
+    .js-anim .anim-in.a1 {
+      animation: zoom-reveal 0.6s 0.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .js-anim .anim-in.a2 {
+      animation: headline-zoom 0.75s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .js-anim .anim-in.a3 {
+      animation: headline-zoom 0.75s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .js-anim .anim-in.a4 {
+      animation: plate-spring-in 0.9s 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .js-anim .anim-in.a5 {
+      animation: zoom-reveal 0.65s 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .js-anim .anim-in.a6 {
+      animation: zoom-reveal 0.65s 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .js-anim .anim-in.a7 {
+      animation: zoom-reveal 0.55s 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ── Gallery background plates ── */
+    @keyframes gp-drift-a {
+
+      0%,
+      100% {
+        transform: rotate(-12deg) translate(0, 0);
+      }
+
+      30% {
+        transform: rotate(-14deg) translate(14px, -20px);
+      }
+
+      65% {
+        transform: rotate(-10deg) translate(-9px, 13px);
+      }
+    }
+
+    @keyframes gp-drift-b {
+
+      0%,
+      100% {
+        transform: rotate(16deg) translate(0, 0);
+      }
+
+      40% {
+        transform: rotate(18deg) translate(-16px, -13px);
+      }
+
+      70% {
+        transform: rotate(14deg) translate(11px, 17px);
+      }
+    }
+
+    @keyframes gp-drift-c {
+
+      0%,
+      100% {
+        transform: rotate(-7deg) translate(0, 0);
+      }
+
+      25% {
+        transform: rotate(-9deg) translate(11px, -24px);
+      }
+
+      75% {
+        transform: rotate(-5deg) translate(-13px, 10px);
+      }
+    }
+
+    @keyframes gp-drift-d {
+
+      0%,
+      100% {
+        transform: rotate(11deg) translate(0, 0);
+      }
+
+      45% {
+        transform: rotate(9deg) translate(-13px, -16px);
+      }
+
+      80% {
+        transform: rotate(13deg) translate(9px, 19px);
+      }
+    }
+
+    @keyframes gp-drift-e {
+
+      0%,
+      100% {
+        transform: rotate(-20deg) translate(0, 0);
+      }
+
+      50% {
+        transform: rotate(-22deg) translate(22px, -12px);
+      }
+    }
+
+    @keyframes gp-drift-f {
+
+      0%,
+      100% {
+        transform: rotate(23deg) translate(0, 0);
+      }
+
+      50% {
+        transform: rotate(21deg) translate(-19px, 9px);
+      }
+    }
+
+    @keyframes gp-drift-g {
+
+      0%,
+      100% {
+        transform: rotate(5deg) translate(0, 0);
+      }
+
+      50% {
+        transform: rotate(7deg) translate(-10px, -18px);
+      }
+    }
+
+    @keyframes gp-drift-h {
+
+      0%,
+      100% {
+        transform: rotate(-15deg) translate(0, 0);
+      }
+
+      50% {
+        transform: rotate(-13deg) translate(15px, 14px);
+      }
+    }
+
+    .gp {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    /* Edges — more visible */
+    .gp-1 {
+      top: 3%;
+      left: 1%;
+      opacity: 0.22;
+      animation: gp-drift-a 16s ease-in-out infinite;
+    }
+
+    .gp-2 {
+      top: 5%;
+      right: 2%;
+      opacity: 0.24;
+      animation: gp-drift-b 20s ease-in-out infinite;
+    }
+
+    .gp-3 {
+      bottom: 15%;
+      left: 3%;
+      opacity: 0.22;
+      animation: gp-drift-c 18s ease-in-out infinite;
+    }
+
+    .gp-4 {
+      bottom: 10%;
+      right: 5%;
+      opacity: 0.24;
+      animation: gp-drift-d 22s ease-in-out infinite;
+    }
+
+    .gp-5 {
+      top: 38%;
+      left: -2%;
+      opacity: 0.18;
+      animation: gp-drift-e 23s ease-in-out infinite;
+    }
+
+    .gp-6 {
+      top: 44%;
+      right: -1%;
+      opacity: 0.2;
+      animation: gp-drift-f 19s ease-in-out infinite;
+    }
+
+    /* Upper band */
+    .gp-7 {
+      top: 2%;
+      left: 28%;
+      opacity: 0.18;
+      animation: gp-drift-g 21s ease-in-out infinite;
+    }
+
+    .gp-8 {
+      top: 4%;
+      right: 25%;
+      opacity: 0.2;
+      animation: gp-drift-h 17s ease-in-out infinite;
+    }
+
+    /* Lower band */
+    .gp-9 {
+      bottom: 8%;
+      left: 22%;
+      opacity: 0.2;
+      animation: gp-drift-b 24s ease-in-out infinite reverse;
+    }
+
+    .gp-10 {
+      bottom: 6%;
+      right: 20%;
+      opacity: 0.18;
+      animation: gp-drift-a 20s ease-in-out infinite reverse;
+    }
+
+    /* Mid-frame — faint / blurred */
+    .gp-11 {
+      top: 18%;
+      left: 14%;
+      opacity: 0.1;
+      filter: blur(1px);
+      animation: gp-drift-c 26s ease-in-out infinite;
+    }
+
+    .gp-12 {
+      top: 16%;
+      right: 12%;
+      opacity: 0.1;
+      filter: blur(1px);
+      animation: gp-drift-d 30s ease-in-out infinite;
+    }
+
+    .gp-13 {
+      bottom: 25%;
+      left: 18%;
+      opacity: 0.09;
+      filter: blur(1.5px);
+      animation: gp-drift-g 28s ease-in-out infinite reverse;
+    }
+
+    .gp-14 {
+      bottom: 22%;
+      right: 16%;
+      opacity: 0.09;
+      filter: blur(1.5px);
+      animation: gp-drift-h 22s ease-in-out infinite reverse;
+    }
+
+    /* Deep background — very faint */
+    .gp-15 {
+      top: 30%;
+      left: 38%;
+      opacity: 0.06;
+      filter: blur(2.5px);
+      animation: gp-drift-e 34s ease-in-out infinite;
+    }
+
+    .gp-16 {
+      bottom: 38%;
+      right: 35%;
+      opacity: 0.06;
+      filter: blur(2.5px);
+      animation: gp-drift-f 38s ease-in-out infinite reverse;
+    }
+
+    /* ── Gold particles ── */
+    @keyframes particle-rise {
+      0% {
+        transform: translateY(0) scale(0);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 0.9;
+        transform: translateY(-12px) scale(1);
+      }
+
+      80% {
+        opacity: 0.35;
+      }
+
+      100% {
+        transform: translateY(-200px) scale(0);
+        opacity: 0;
+      }
+    }
+
+    .gold-particle {
+      position: absolute;
+      background: #FFD700;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: particle-rise ease-in infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-[#0d0d0d] text-white antialiased">
+
+  <div class="grain-overlay"></div>
+
+  <!-- ═══════════════════════════════════ NAV ═══════════════════════════════════ -->
+  <nav class="fixed top-0 inset-x-0 z-50 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-white/[0.06]">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <img src="logo-sp.png" alt="StudioPlated" class="brand-icon"
+          style="height:34px; width:auto; object-fit:contain;" />
+      </div>
+      <div class="hidden sm:flex items-center gap-6 text-sm text-gray-400 font-medium">
+        <a href="#styles" class="hover:text-white transition-colors">Styles</a>
+        <a href="#how" class="hover:text-white transition-colors">How it works</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+      </div>
+      <a href="https://wa.me/918356850938?text=Hi!%20I%20want%20to%20order%20a%20custom%20number%20plate.%20Please%20help%20me%20with%20the%20details."
+        target="_blank" rel="noopener" class="btn-wa px-5 py-2.5 text-sm">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="white">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        Order Now
+      </a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+  <section class="relative overflow-hidden flex flex-col" style="background:#050505; min-height:100svh;">
+
+    <!-- Gold hairline across top -->
+    <div class="absolute top-0 inset-x-0 z-20"
+      style="height:1px; background:linear-gradient(to right, transparent 0%, rgba(255,215,0,0.5) 25%, rgba(255,215,0,0.5) 75%, transparent 100%);">
+    </div>
+
+    <!-- ── Cinematic 3D scene (backdrop for the whole hero, text + customiser included) ── -->
+    <div class="absolute inset-0" id="hero-3d-wrap">
+      <canvas id="hero-3d-canvas" class="absolute inset-0 w-full h-full" style="display:block;"></canvas>
+
+      <!-- Fallback gradient shown until/unless WebGL scene mounts -->
+      <div class="absolute inset-0 pointer-events-none" id="hero-3d-fallback"
+        style="background:radial-gradient(ellipse 90% 70% at 50% 40%, rgba(40,28,0,0.9) 0%, #050505 70%);"></div>
+    </div>
+
+    <!-- Overlay content — fills the space above the customiser panel -->
+    <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 pt-24 pb-6">
+      <div class="anim-in a1 mb-4">
+        <div
+          style="display:inline-flex; align-items:center; gap:10px; padding:6px 14px; border-radius:5px; border:1px solid rgba(255,215,0,0.22); background:rgba(255,215,0,0.06);">
+          <span style="width:5px;height:5px;border-radius:50%;background:#FFD700;flex-shrink:0;"></span>
+          <span
+            style="font-family:'Rajdhani',sans-serif; font-size:10px; font-weight:800; letter-spacing:4px; color:#FFD700; text-transform:uppercase;">Handcrafted</span>
+          <span style="width:1px;height:11px;background:rgba(255,215,0,0.25);"></span>
+          <span
+            style="font-family:'Rajdhani',sans-serif; font-size:10px; font-weight:800; letter-spacing:4px; color:#FFD700; text-transform:uppercase;">Made
+            in India</span>
+        </div>
+      </div>
+      <h1 class="anim-in a2 text-white"
+        style="font-family:'Anton',sans-serif; font-size:clamp(2.2rem,6vw,4.4rem); line-height:0.86; letter-spacing:0px;">STUDIO<span
+          style="color:#FFD700;">PLATED</span>
+      </h1>
+      <p class="anim-in a3 mt-3" style="color:#999; font-size:13px; line-height:1.6; max-width:380px;">Type your
+        text, pick a colour, hit order — your custom plate ships to your door.</p>
+
+      <!-- Customise Here button -->
+      <a href="#hero-customiser" id="hero-customise-btn"
+        class="anim-in a4 mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full"
+        style="background:#FFD700; color:#0d0d0d; font-family:'Rajdhani',sans-serif; font-weight:800; font-size:13px; letter-spacing:2px; text-transform:uppercase; box-shadow:0 8px 26px rgba(255,215,0,0.35), 0 3px 10px rgba(0,0,0,0.45); transition:transform 0.2s ease, box-shadow 0.2s ease;">
+        Customise Here
+        <svg id="hero-scroll-arrow" width="13" height="13" viewBox="0 0 22 22" fill="none"
+          xmlns="http://www.w3.org/2000/svg" style="animation:scroll-bob 1.8s ease-in-out infinite;">
+          <path d="M11 5V17" stroke="#0d0d0d" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M6 12L11 17L16 12" stroke="#0d0d0d" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- ── Customiser panel — always in view, no scroll needed ── -->
+    <div class="relative z-10 max-w-5xl mx-auto w-full px-5 pb-6" id="hero-customiser">
+      <div class="anim-in a5 rounded-2xl p-4 sm:p-6"
+        style="background:rgba(13,13,13,0.55); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.09);">
+        <div class="grid sm:grid-cols-3 gap-4 sm:gap-6">
+
+          <!-- Live plate preview -->
+          <div class="relative rounded-xl overflow-hidden flex flex-col items-center justify-center py-3"
+            style="background:#e9e5da;" id="hero-tilt-wrap">
+            <div class="pointer-events-none absolute"
+              style="width:180px;height:180px;background:radial-gradient(ellipse,rgba(255,215,0,0.16) 0%,transparent 68%);top:48%;left:50%;transform:translate(-50%,-50%);">
+            </div>
+            <div id="hero-tilt-target">
+              <div class="plate-float" id="hp-plate-wrap"
+                style="transform:rotate(-2.5deg); position:relative; z-index:2;">
+                <div id="hp-plate" class="plate plate-white"
+                  style="box-shadow:0 20px 50px rgba(0,0,0,0.35), 0 0 30px rgba(255,215,0,0.13);">
+                  <div class="pt" id="hp-pt"
+                    style="font-size:clamp(17px,2.8vw,26px); padding:9px 16px; transition:font-size 0.15s;">FERRARI
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="mt-3 text-[9px] tracking-[3px] uppercase" style="color:#8a8577;">Live Preview</p>
+          </div>
+
+          <!-- Text input -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-[10px] font-bold tracking-[4px] uppercase" style="color:#888;">Your Text</label>
+              <button id="hp-bold-toggle" onclick="window.toggleBold()"
+                style="display:flex;align-items:center;gap:5px;padding:4px 12px;border-radius:4px;border:1px solid rgba(255,255,255,0.12);background:transparent;cursor:pointer;transition:all 0.15s;color:#888;">
+                <span style="font-family:'Rajdhani',sans-serif;font-weight:900;font-size:13px;line-height:1;">B</span>
+                <span
+                  style="font-size:9px;font-family:Inter,sans-serif;font-weight:700;letter-spacing:1px; text-transform:uppercase;">Bold</span>
+              </button>
+            </div>
+            <input id="hp-text-input" type="text" maxlength="12" placeholder="FERRARI" autocomplete="off"
+              autocorrect="off" autocapitalize="characters" spellcheck="false"
+              class="w-full rounded-lg px-4 py-3 text-white text-lg font-bold uppercase tracking-widest focus:outline-none transition-all"
+              style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); font-family:'Rajdhani',sans-serif; letter-spacing:6px;" />
+            <div class="flex items-center justify-between mt-2">
+              <div class="flex flex-wrap gap-1.5" id="hp-quick-chips"></div>
+              <p class="text-[10px] flex-shrink-0 ml-2" style="color:#555;"><span id="hp-char-count">0</span>/12</p>
+            </div>
+          </div>
+
+          <!-- Colour swatches -->
+          <div>
+            <label class="block text-[10px] font-bold tracking-[4px] uppercase mb-2" style="color:#888;">Colour</label>
+            <div class="flex flex-wrap gap-2" id="hp-style-swatches"></div>
+          </div>
+        </div>
+
+        <!-- CTA row — two steps: send your design, then pay -->
+        <div class="mt-5 pt-4" style="border-top:1px solid rgba(255,255,255,0.09);">
+          <div class="grid sm:grid-cols-2 gap-4">
+
+            <!-- Step 1: send design details -->
+            <div>
+              <p class="text-[10px] font-bold tracking-[3px] uppercase mb-2" style="color:#666;">Step 1 · Send your
+                design</p>
+              <button id="hp-order-btn" onclick="window.orderWithImage()"
+                class="inline-flex items-center gap-2.5 px-5 py-3 text-[13px] rounded-full w-full sm:w-auto justify-center"
+                style="background:transparent; border:1.5px solid rgba(37,211,102,0.5); color:#25D366; font-weight:700; cursor:pointer; transition:all 0.2s ease;">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#25D366">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                Send Design on WhatsApp
+              </button>
+            </div>
+
+            <!-- Step 2: pay via Razorpay -->
+            <div>
+              <p class="text-[10px] font-bold tracking-[3px] uppercase mb-2" style="color:#666;">Step 2 · Pay ₹899 +
+                shipping</p>
+              <!--
+                Razorpay Payment Button — replace data-payment_button_id below with your own,
+                from Razorpay Dashboard → Payment Buttons → Create Button (₹899, fixed amount).
+              -->
+              <form>
+                <script src="https://checkout.razorpay.com/v1/payment-button.js"
+                  data-payment_button_id="REPLACE_WITH_YOUR_RAZORPAY_PAYMENT_BUTTON_ID" async></script>
+              </form>
+            </div>
+          </div>
+          <p class="text-xs mt-4" style="color:#555;">Send your design first so we know what to print, then pay
+            securely — your order is confirmed once both are done.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ TICKER ═══════════════════════════════════ -->
+  <div class="overflow-hidden border-y"
+    style="background:#0d0d0d; border-color:rgba(255,255,255,0.05); padding:14px 0;">
+    <div class="ticker-inner"
+      style="font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:4px; white-space:nowrap;">
+      <!-- Block 1 -->
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#FFD700;">FAMILY NAME</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#fff;">LUCKY 7</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#FFD700;">MH · 01 · 2025</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#fff;">YOUR INITIALS</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#FFD700;">BORN 2001</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#fff;">GARAGE LIFE</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#FFD700;">KING VIRAT</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#fff;">DREAM BIG</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#FFD700;">SQUAD GOALS</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#fff;">MY ROOM</span>
+      <!-- Block 2 (identical for seamless loop) -->
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#FFD700;">FAMILY NAME</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#fff;">LUCKY 7</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#FFD700;">MH · 01 · 2025</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#fff;">YOUR INITIALS</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#FFD700;">BORN 2001</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#fff;">GARAGE LIFE</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#FFD700;">KING VIRAT</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#fff;">DREAM BIG</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#FFD700;">SQUAD GOALS</span>
+      <span style="padding:0 28px; color:#222;">—</span>
+      <span style="padding:0 4px; color:#fff;">MY ROOM</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ STYLES ═══════════════════════════════════ -->
+  <section id="styles" class="py-24 px-5" style="background:#f9f8f6;">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <p class="text-xs font-bold tracking-[4px] uppercase mb-3"
+          style="color:#FFD700; background:#0d0d0d; display:inline-block; padding:4px 12px; border-radius:4px;">04
+          Styles Available</p>
+        <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mt-3" style="line-height:1.1;">Choose Your Finish</h2>
+        <p class="text-gray-500 text-lg mt-4 max-w-md mx-auto">Every plate is made to order. Tell us your text — we'll
+          match your style.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Style 1: Classic White -->
+        <div class="style-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 text-center">
+          <div class="flex justify-center mb-5">
+            <div class="plate plate-white" style="transform:rotate(-1deg);">
+              <div class="ind" style="font-size:7px; padding:4px 5px;">
+                <span style="font-size:9px;">🇮🇳</span>
+                <span>IND</span>
+              </div>
+              <div class="pt" style="font-size:22px; padding:8px 14px; letter-spacing:3px;">MH 01 AB</div>
+            </div>
+          </div>
+          <h3 class="font-bold text-gray-900 text-lg mb-1">Classic White</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">The iconic Indian number plate look. White base, bold black
+            text, blue IND badge.</p>
+          <div class="mt-4 text-xs font-semibold text-gray-400 uppercase tracking-widest">Most Popular</div>
+        </div>
+
+        <!-- Style 2: Midnight Black -->
+        <div class="style-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 text-center">
+          <div class="flex justify-center mb-5">
+            <div class="plate plate-black" style="transform:rotate(-1deg);">
+              <div class="pt" style="font-size:22px; padding:8px 18px; letter-spacing:3px;">KING 18</div>
+            </div>
+          </div>
+          <h3 class="font-bold text-gray-900 text-lg mb-1">Midnight Black</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Matte black base with gold text. Premium, sleek, and
+            impossible to ignore.</p>
+          <div class="mt-4 text-xs font-semibold uppercase tracking-widest" style="color:#FFD700;">Best Seller</div>
+        </div>
+
+        <!-- Style 3: Vintage Amber -->
+        <div class="style-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 text-center">
+          <div class="flex justify-center mb-5">
+            <div class="plate plate-vintage" style="transform:rotate(-1deg);">
+              <div class="pt"
+                style="font-size:22px; padding:8px 18px; letter-spacing:3px; position:relative; z-index:1;">RETRO 70
+              </div>
+            </div>
+          </div>
+          <h3 class="font-bold text-gray-900 text-lg mb-1">Vintage Amber</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Old-world charm with an amber finish. Perfect for retro rooms
+            and café walls.</p>
+          <div class="mt-4 text-xs font-semibold text-gray-400 uppercase tracking-widest">Café Favourite</div>
+        </div>
+
+        <!-- Style 4: Royal Navy -->
+        <div class="style-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 text-center">
+          <div class="flex justify-center mb-5">
+            <div class="plate plate-navy" style="transform:rotate(-1deg);">
+              <div class="pt" style="font-size:22px; padding:8px 18px; letter-spacing:3px;">ROYAL 01</div>
+            </div>
+          </div>
+          <h3 class="font-bold text-gray-900 text-lg mb-1">Royal Navy</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Deep navy base with glowing gold text. Elegant, bold, and
+            statement-making.</p>
+          <div class="mt-4 text-xs font-semibold text-gray-400 uppercase tracking-widest">New Arrival</div>
+        </div>
+
+      </div>
+
+      <p class="text-center text-gray-500 text-sm mt-10">Not sure which style? Send us a WhatsApp and we'll help you
+        choose. 💬</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ HOW IT WORKS ═══════════════════════════════════ -->
+  <section id="how" style="background:#080808;">
+
+    <!-- Section header -->
+    <div class="max-w-[96rem] mx-auto px-6 pt-24 pb-16 border-b" style="border-color:rgba(255,255,255,0.06);">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <p
+            style="font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700; letter-spacing:5px; color:#FFD700; text-transform:uppercase; margin-bottom:14px;">
+            The Process</p>
+          <h2
+            style="font-family:'Bebas Neue',sans-serif; font-size:clamp(3.5rem,8vw,7rem); line-height:0.9; letter-spacing:1px; color:#fff;">
+            How it<br>works.</h2>
+        </div>
+        <p style="color:#3a3a3a; font-size:14px; line-height:1.7; max-width:280px;" class="md:text-right md:pb-2">The
+          whole thing happens on WhatsApp.<br>No accounts. No checkout forms.</p>
+      </div>
+    </div>
+
+    <!-- Step 01 -->
+    <div class="max-w-[96rem] mx-auto px-6 border-b" style="border-color:rgba(255,255,255,0.06);">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-0">
+
+        <!-- Left: content -->
+        <div class="flex-1 py-16 lg:pr-16 lg:border-r" style="border-color:rgba(255,255,255,0.06);">
+          <div class="flex items-baseline gap-5 mb-8">
+            <span
+              style="font-family:'Bebas Neue',sans-serif; font-size:clamp(5rem,14vw,10rem); line-height:1; color:#FFD700; opacity:0.12; position:relative; top:0.05em; user-select:none;">01</span>
+            <div style="width:1px; height:48px; background:rgba(255,215,0,0.2); flex-shrink:0;"></div>
+            <h3
+              style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,5vw,3.8rem); line-height:0.95; letter-spacing:1px; color:#fff;">
+              Design<br>your plate</h3>
+          </div>
+          <p style="color:#555; font-size:15px; line-height:1.8; max-width:560px; margin-bottom:28px;">Use the live
+            customiser at the top of this page. Type your name or text, pick from 9 colour styles, and toggle bold
+            lettering. You see the result in real time.</p>
+          <div class="flex flex-wrap gap-2">
+            <span
+              style="padding:6px 14px; border-radius:99px; border:1px solid rgba(255,215,0,0.2); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#FFD700;">Live
+              Preview</span>
+            <span
+              style="padding:6px 14px; border-radius:99px; border:1px solid rgba(255,255,255,0.08); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#333;">Takes
+              &lt; 2 min</span>
+          </div>
+        </div>
+
+        <!-- Right: visual -->
+        <div class="flex-shrink-0 lg:w-[440px] py-12 lg:pl-16 flex items-center justify-center">
+          <!-- Mini plate customiser card -->
+          <div
+            style="background:#111; border:1px solid rgba(255,255,255,0.07); border-radius:16px; padding:24px; width:100%; max-width:340px;">
+            <div
+              style="font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#333; margin-bottom:14px;">
+              Live Preview</div>
+            <!-- Mini plate -->
+            <div
+              style="background:#f4f2ec; border:3px solid #1a1a1a; border-radius:6px; padding:12px 20px; text-align:center; margin-bottom:18px;">
+              <div
+                style="font-family:'Rajdhani',sans-serif; font-weight:700; font-size:26px; letter-spacing:6px; color:#111; line-height:1;">
+                FERRARI</div>
+            </div>
+            <!-- Swatches -->
+            <div style="display:flex; gap:7px; margin-bottom:18px;">
+              <div
+                style="width:22px;height:22px;border-radius:50%;background:#f4f2ec;border:2px solid #1a1a1a;box-shadow:0 0 0 2px #FFD700;">
+              </div>
+              <div style="width:22px;height:22px;border-radius:50%;background:#111;"></div>
+              <div style="width:22px;height:22px;border-radius:50%;background:#0f1e3d;"></div>
+              <div style="width:22px;height:22px;border-radius:50%;background:#b91c1c;"></div>
+              <div style="width:22px;height:22px;border-radius:50%;background:#c8860a;"></div>
+              <div style="width:22px;height:22px;border-radius:50%;background:#eab308;"></div>
+            </div>
+            <!-- Fake input -->
+            <div
+              style="background:#1a1a1a; border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:10px 14px; font-family:'Rajdhani',sans-serif; font-size:14px; letter-spacing:3px; color:#888;">
+              FERRARI<span
+                style="display:inline-block;width:2px;height:14px;background:#FFD700;margin-left:2px;vertical-align:middle;animation:blink 1s step-end infinite;"></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Step 02 -->
+    <div class="max-w-[96rem] mx-auto px-6 border-b" style="border-color:rgba(255,255,255,0.06);">
+      <div class="flex flex-col lg:flex-row-reverse lg:items-center gap-0">
+
+        <!-- Left: content -->
+        <div class="flex-1 py-16 lg:pl-16 lg:border-l" style="border-color:rgba(255,255,255,0.06);">
+          <div class="flex items-baseline gap-5 mb-8">
+            <span
+              style="font-family:'Bebas Neue',sans-serif; font-size:clamp(5rem,14vw,10rem); line-height:1; color:#FFD700; opacity:0.12; position:relative; top:0.05em; user-select:none;">02</span>
+            <div style="width:1px; height:48px; background:rgba(255,215,0,0.2); flex-shrink:0;"></div>
+            <h3
+              style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,5vw,3.8rem); line-height:0.95; letter-spacing:1px; color:#fff;">
+              Confirm<br>&amp; pay</h3>
+          </div>
+          <p style="color:#555; font-size:15px; line-height:1.8; max-width:560px; margin-bottom:28px;">Send us your
+            design on WhatsApp so we know exactly what to print, then pay instantly with our secure Razorpay
+            checkout — right here on the page. Cards, UPI, netbanking, all supported. No waiting on a payment
+            link.</p>
+          <div class="flex flex-wrap gap-2">
+            <span
+              style="padding:6px 14px; border-radius:99px; border:1px solid rgba(255,215,0,0.2); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#FFD700;">₹899
+              Flat</span>
+            <span
+              style="padding:6px 14px; border-radius:99px; border:1px solid rgba(255,255,255,0.08); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#333;">Cards
+              · UPI · Netbanking</span>
+          </div>
+        </div>
+
+        <!-- Right: visual — Razorpay checkout mockup -->
+        <div class="flex-shrink-0 lg:w-[440px] py-12 lg:pr-16 flex items-center justify-center">
+          <div
+            style="background:#111; border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:22px; width:100%; max-width:300px; font-family:Inter,sans-serif;">
+            <!-- Header -->
+            <div
+              style="display:flex; align-items:center; gap:10px; padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,0.06); margin-bottom:16px;">
+              <div
+                style="width:34px;height:34px;border-radius:50%;background:rgba(255,215,0,0.12);display:flex;align-items:center;justify-content:center;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="2">
+                  <rect x="5" y="11" width="14" height="9" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+              </div>
+              <div>
+                <div style="font-size:12px; font-weight:600; color:#e9edef;">Secure Checkout</div>
+                <div style="font-size:10px; color:#666;">Powered by Razorpay</div>
+              </div>
+            </div>
+            <!-- Order summary -->
+            <div
+              style="background:#f4f2ec; border-radius:4px; padding:7px 12px; margin-bottom:12px; text-align:center;">
+              <div
+                style="font-family:'Rajdhani',sans-serif; font-weight:700; font-size:14px; letter-spacing:4px; color:#111;">
+                FERRARI</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:#888; margin-bottom:6px;">
+              <span>Custom Plate · White</span><span>₹899</span>
+            </div>
+            <div
+              style="display:flex; justify-content:space-between; font-size:11px; color:#888; margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,0.06);">
+              <span>Shipping</span><span>Calculated at checkout</span>
+            </div>
+            <div
+              style="background:#FFD700; color:#0d0d0d; text-align:center; border-radius:8px; padding:10px; font-size:13px; font-weight:800; letter-spacing:1px;">
+              Pay ₹899 →</div>
+            <div style="text-align:center; font-size:9px; color:#555; margin-top:10px;">🔒 Secured by Razorpay</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Step 03 -->
+    <div class="max-w-[96rem] mx-auto px-6">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-0">
+
+        <!-- Left: content -->
+        <div class="flex-1 py-16 lg:pr-16 lg:border-r" style="border-color:rgba(255,255,255,0.06);">
+          <div class="flex items-baseline gap-5 mb-8">
+            <span
+              style="font-family:'Bebas Neue',sans-serif; font-size:clamp(5rem,14vw,10rem); line-height:1; color:#FFD700; opacity:0.12; position:relative; top:0.05em; user-select:none;">03</span>
+            <div style="width:1px; height:48px; background:rgba(255,215,0,0.2); flex-shrink:0;"></div>
+            <h3
+              style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,5vw,3.8rem); line-height:0.95; letter-spacing:1px; color:#fff;">
+              It arrives<br>at your door</h3>
+          </div>
+          <p style="color:#555; font-size:15px; line-height:1.8; max-width:560px; margin-bottom:28px;">Once payment is
+            confirmed, your plate goes into production. Handcrafted, quality-checked, and dispatched within 24 hours.
+            Delivered across India in 5–7 working days.</p>
+          <div class="flex flex-wrap gap-2">
+            <span
+              style="padding:6px 14px; border-radius:99px; border:1px solid rgba(255,215,0,0.2); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#FFD700;">5–7
+              Days</span>
+            <span
+              style="padding:6px 14px; border-radius:99px; border:1px solid rgba(255,255,255,0.08); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#333;">Pan-India</span>
+          </div>
+        </div>
+
+        <!-- Right: visual — delivery tracker -->
+        <div class="flex-shrink-0 lg:w-[440px] py-12 lg:pl-16 flex items-center justify-center">
+          <div
+            style="background:#111; border:1px solid rgba(255,255,255,0.07); border-radius:16px; padding:24px 28px; width:100%; max-width:320px;">
+            <div
+              style="font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#333; margin-bottom:20px;">
+              Order Tracking</div>
+            <div style="display:flex; flex-direction:column; gap:0;">
+
+              <div style="display:flex; gap:16px; align-items:flex-start;">
+                <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                  <div
+                    style="width:28px;height:28px;border-radius:50%;background:#FFD700;display:flex;align-items:center;justify-content:center; flex-shrink:0;">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </div>
+                  <div style="width:1px;height:32px;background:rgba(255,215,0,0.3);"></div>
+                </div>
+                <div style="padding-top:4px; padding-bottom:16px;">
+                  <div style="font-size:12px; font-weight:600; color:#e9edef;">Order Confirmed</div>
+                  <div style="font-size:10px; color:#333; margin-top:2px;">Payment received · Day 0</div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:16px; align-items:flex-start;">
+                <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                  <div
+                    style="width:28px;height:28px;border-radius:50%;background:#FFD700;display:flex;align-items:center;justify-content:center; flex-shrink:0;">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </div>
+                  <div style="width:1px;height:32px;background:rgba(255,215,0,0.3);"></div>
+                </div>
+                <div style="padding-top:4px; padding-bottom:16px;">
+                  <div style="font-size:12px; font-weight:600; color:#e9edef;">In Production</div>
+                  <div style="font-size:10px; color:#333; margin-top:2px;">Handcrafted · Day 1</div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:16px; align-items:flex-start;">
+                <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                  <div
+                    style="width:28px;height:28px;border-radius:50%;background:#FFD700;display:flex;align-items:center;justify-content:center; flex-shrink:0;">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </div>
+                  <div style="width:1px;height:32px;background:rgba(255,255,255,0.06);"></div>
+                </div>
+                <div style="padding-top:4px; padding-bottom:16px;">
+                  <div style="font-size:12px; font-weight:600; color:#e9edef;">Dispatched</div>
+                  <div style="font-size:10px; color:#333; margin-top:2px;">Shipped via courier · Day 2</div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:16px; align-items:flex-start;">
+                <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                  <div
+                    style="width:28px;height:28px;border-radius:50%;background:#1a1a1a;border:1.5px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center; flex-shrink:0;">
+                    <div style="width:7px;height:7px;border-radius:50%;background:#222;"></div>
+                  </div>
+                </div>
+                <div style="padding-top:4px;">
+                  <div style="font-size:12px; font-weight:600; color:#444;">Delivered to your door</div>
+                  <div style="font-size:10px; color:#2a2a2a; margin-top:2px;">Day 5–7</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════ PRICING ═══════════════════════════════════ -->
+  <section id="pricing" class="py-24 px-5" style="background:#f9f8f6;">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-xs font-bold tracking-[4px] uppercase mb-3"
+          style="color:#FFD700; background:#0d0d0d; display:inline-block; padding:4px 12px; border-radius:4px;">
+          Transparent Pricing</p>
+        <h2 class="text-4xl sm:text-5xl font-bold text-gray-900 mt-3">Simple. No Surprises.</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+
+        <!-- Base -->
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+          <h3 class="font-bold text-gray-900 text-lg mb-1">Custom Plate</h3>
+          <p class="text-gray-400 text-sm mb-6">Any text, any style</p>
+          <div class="text-4xl font-black text-gray-900 mb-1">₹899</div>
+          <p class="text-gray-400 text-sm mb-8">+ shipping</p>
+          <ul class="space-y-3 text-sm text-gray-600">
+            <li class="flex items-center gap-2.5"><span
+                class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
+                style="background:#FFD700;">✓</span> Any text or numbers</li>
+            <li class="flex items-center gap-2.5"><span
+                class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
+                style="background:#FFD700;">✓</span> 9 colour styles</li>
+            <li class="flex items-center gap-2.5"><span
+                class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
+                style="background:#FFD700;">✓</span> Bold or regular lettering</li>
+            <li class="flex items-center gap-2.5"><span
+                class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
+                style="background:#FFD700;">✓</span> Pan-India delivery</li>
+          </ul>
+        </div>
+
+        <!-- Shipping -->
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+          <h3 class="font-bold text-gray-900 text-lg mb-1">Delivery</h3>
+          <p class="text-gray-400 text-sm mb-6">We ship everywhere in India</p>
+          <ul class="space-y-4 text-sm text-gray-600">
+            <li class="flex items-center justify-between border-b border-gray-100 pb-3">
+              <span>Standard shipping</span>
+              <span class="font-bold text-gray-900">₹80</span>
+            </li>
+            <li class="flex items-center justify-between border-b border-gray-100 pb-3">
+              <span>Express (3 days)</span>
+              <span class="font-bold text-gray-900">₹150</span>
+            </li>
+            <li class="flex items-center justify-between pb-1">
+              <span>Delivery time</span>
+              <span class="font-bold text-gray-900">5–7 days</span>
+            </li>
+          </ul>
+          <p class="text-xs text-gray-400 mt-5 leading-relaxed">Free shipping on orders above ₹1,500.</p>
+        </div>
+
+      </div>
+
+      <p class="text-center text-gray-500 text-sm mt-10">Need a bulk order or something special? <a
+          href="https://wa.me/918356850938?text=Hi!%20I%20have%20a%20bulk%20order%20enquiry%20for%20custom%20number%20plates."
+          target="_blank" class="font-semibold underline text-gray-700">Message us on WhatsApp.</a></p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ GALLERY ═══════════════════════════════════ -->
+  <section class="py-24 px-5 bg-[#0d0d0d]">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-xs font-bold tracking-[4px] uppercase mb-3" style="color:#FFD700;">Real Products. Real Quality.
+        </p>
+        <h2
+          style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,4.5rem); line-height:1; letter-spacing:2px;"
+          class="text-white">See What You Get</h2>
+        <p class="text-gray-500 mt-4 text-lg font-bold max-w-md mx-auto">Every plate is handcrafted and shipped
+          directly to you. This is exactly what arrives at your door.</p>
+      </div>
+
+      <!-- 6-photo grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+
+        <!-- gallery-6: plate wall collection -->
+        <div class="relative rounded-2xl overflow-hidden group bg-[#1a1a1a]" style="aspect-ratio:3/4;">
+          <img src="gallery-6.jpg" alt="Vintage plate wall collection"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute bottom-0 inset-x-0 p-4"
+            style="background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,transparent 100%);">
+            <span class="text-white font-semibold text-sm">Vintage Collection</span>
+          </div>
+        </div>
+
+        <!-- gallery-7: rustic wooden wall display -->
+        <div class="relative rounded-2xl overflow-hidden group bg-[#1a1a1a]" style="aspect-ratio:3/4;">
+          <img src="gallery-7.jpg" alt="Plates on rustic wooden wall"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute bottom-0 inset-x-0 p-4"
+            style="background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,transparent 100%);">
+            <span class="text-white font-semibold text-sm">Rustic Wall Display</span>
+          </div>
+        </div>
+
+        <!-- Tunnel collection — click to customise -->
+        <div class="relative rounded-2xl overflow-hidden group bg-[#1a1a1a] cursor-pointer" style="aspect-ratio:3/4;"
+          onclick="window.applyPreset('black','NIGHT 07'); window.scrollTo({top:0,behavior:'smooth'});">
+          <img src="hero-bg-2.jpg" alt="Arched tunnel plate display"
+            class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+          <div
+            class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            style="background:rgba(0,0,0,0.45);">
+            <span class="text-white font-bold text-sm tracking-widest uppercase px-4 py-2 rounded-full"
+              style="background:rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.5);">Try This Style</span>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-4"
+            style="background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,transparent 100%);">
+            <span class="text-white font-semibold text-sm">Midnight Black · NIGHT 07</span>
+          </div>
+        </div>
+
+        <!-- Vintage stack — click to customise -->
+        <div class="relative rounded-2xl overflow-hidden group bg-[#1a1a1a] cursor-pointer" style="aspect-ratio:3/4;"
+          onclick="window.applyPreset('vintage','RETRO 70'); window.scrollTo({top:0,behavior:'smooth'});">
+          <img src="hero-bg-3.jpg" alt="Vintage plate stack display"
+            class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+          <div
+            class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            style="background:rgba(0,0,0,0.45);">
+            <span class="text-white font-bold text-sm tracking-widest uppercase px-4 py-2 rounded-full"
+              style="background:rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.5);">Try This Style</span>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-4"
+            style="background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,transparent 100%);">
+            <span class="text-white font-semibold text-sm">Vintage Amber · RETRO 70</span>
+          </div>
+        </div>
+
+        <!-- Rainbow row — click to customise -->
+        <div class="relative rounded-2xl overflow-hidden group bg-[#1a1a1a] cursor-pointer" style="aspect-ratio:3/4;"
+          onclick="window.applyPreset('red','LUCKY 7'); window.scrollTo({top:0,behavior:'smooth'});">
+          <img src="hero-bg-5.jpg" alt="Colourful plate close-up"
+            class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+          <div
+            class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            style="background:rgba(0,0,0,0.45);">
+            <span class="text-white font-bold text-sm tracking-widest uppercase px-4 py-2 rounded-full"
+              style="background:rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.5);">Try This Style</span>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-4"
+            style="background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,transparent 100%);">
+            <span class="text-white font-semibold text-sm">Arizona Red · LUCKY 7</span>
+          </div>
+        </div>
+
+        <!-- gallery-11: Garage edition -->
+        <div class="relative rounded-2xl overflow-hidden group bg-[#1a1a1a]" style="aspect-ratio:3/4;">
+          <img src="gallery-11.jpg" alt="Garage Mechanic On Duty vintage sign"
+            class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute bottom-0 inset-x-0 p-4"
+            style="background:linear-gradient(to top,rgba(0,0,0,0.82) 0%,transparent 100%);">
+            <span class="text-white font-semibold text-sm">Garage Edition · Mechanic On Duty</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center">
+        <a href="https://wa.me/918356850938?text=Hi!%20I%20want%20to%20order%20a%20custom%20number%20plate.%20Please%20help%20me%20with%20the%20details."
+          target="_blank" rel="noopener" class="btn-wa px-8 py-4 text-[15px]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="white">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          Order Your Plate Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ WHY US ═══════════════════════════════════ -->
+  <section class="py-20 px-5 bg-[#0d0d0d]">
+    <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+
+      <div class="p-6">
+        <div class="text-3xl mb-3">🎨</div>
+        <h4 class="font-bold text-white mb-2">100% Custom</h4>
+        <p class="text-gray-500 text-sm leading-relaxed">Any text, name, number, or combination. If you can imagine it,
+          we can make it.</p>
+      </div>
+
+      <div class="p-6">
+        <div class="text-3xl mb-3">⚡</div>
+        <h4 class="font-bold text-white mb-2">Fast Turnaround</h4>
+        <p class="text-gray-500 text-sm leading-relaxed">Orders are crafted and dispatched within 48 hours of payment
+          confirmation.</p>
+      </div>
+
+      <div class="p-6">
+        <div class="text-3xl mb-3">📦</div>
+        <h4 class="font-bold text-white mb-2">Pan-India Delivery</h4>
+        <p class="text-gray-500 text-sm leading-relaxed">We ship to every corner of India. Track your order from our end
+          to yours.</p>
+      </div>
+
+      <div class="p-6">
+        <div class="text-3xl mb-3">💬</div>
+        <h4 class="font-bold text-white mb-2">Direct Support</h4>
+        <p class="text-gray-500 text-sm leading-relaxed">No bots, no forms. Chat with us directly on WhatsApp and get
+          instant help.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FAQ ═══════════════════════════════════ -->
+  <section class="py-20 px-5" style="background:#f9f8f6;">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">Got Questions?</h2>
+      </div>
+
+      <div class="space-y-3">
+
+        <details class="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between p-5 font-semibold text-gray-900 text-[15px]">
+            What size are the plates?
+            <span class="faq-icon text-gray-400 text-xl font-bold ml-4">+</span>
+          </summary>
+          <p class="px-5 pb-5 text-gray-500 text-sm leading-relaxed">Our standard plate is approximately 52cm × 11cm —
+            the same size as a real Indian number plate. Custom sizes are available at an additional charge.</p>
+        </details>
+
+        <details class="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between p-5 font-semibold text-gray-900 text-[15px]">
+            Can I put any text on my plate?
+            <span class="faq-icon text-gray-400 text-xl font-bold ml-4">+</span>
+          </summary>
+          <p class="px-5 pb-5 text-gray-500 text-sm leading-relaxed">Yes! Any letters, numbers, names, initials, words,
+            or short phrases. Up to 12 characters supported — just type it in the customiser to see how it looks.
+          </p>
+        </details>
+
+        <details class="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between p-5 font-semibold text-gray-900 text-[15px]">
+            What material is the plate made from?
+            <span class="faq-icon text-gray-400 text-xl font-bold ml-4">+</span>
+          </summary>
+          <p class="px-5 pb-5 text-gray-500 text-sm leading-relaxed">Our plates are made from high-quality acrylic with
+            UV-resistant print finish — durable, lightweight, and perfect for indoor display.</p>
+        </details>
+
+        <details class="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between p-5 font-semibold text-gray-900 text-[15px]">
+            How do I place an order?
+            <span class="faq-icon text-gray-400 text-xl font-bold ml-4">+</span>
+          </summary>
+          <p class="px-5 pb-5 text-gray-500 text-sm leading-relaxed">Just click the WhatsApp button on this page! Tell
+            us your text, style, and delivery address. We'll confirm the price and guide you through payment — all on
+            WhatsApp.</p>
+        </details>
+
+        <details class="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between p-5 font-semibold text-gray-900 text-[15px]">
+            Do you take bulk or gifting orders?
+            <span class="faq-icon text-gray-400 text-xl font-bold ml-4">+</span>
+          </summary>
+          <p class="px-5 pb-5 text-gray-500 text-sm leading-relaxed">Absolutely — plates make amazing personalised
+            gifts! Message us for bulk pricing and we'll work something out for you.</p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FINAL CTA ═══════════════════════════════════ -->
+  <section class="py-28 px-5 text-center relative overflow-hidden dot-grid" style="background:#0d0d0d;">
+    <div class="absolute inset-0 pointer-events-none"
+      style="background:radial-gradient(ellipse at center, rgba(255,215,0,0.06) 0%, transparent 65%);"></div>
+    <div class="relative max-w-2xl mx-auto">
+      <div class="flex justify-center mb-10">
+        <div class="plate plate-black" style="transform:rotate(1deg);">
+          <div class="pt" style="font-size:clamp(22px,4vw,38px); padding:10px 20px; letter-spacing:4px;">ORDER NOW</div>
+        </div>
+      </div>
+      <h2
+        style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.8rem,7vw,5.5rem); line-height:1; letter-spacing:2px;"
+        class="text-white mb-4">
+        Ready to Make<br /><span class="text-gold">Your Plate?</span>
+      </h2>
+      <p class="text-gray-500 text-lg mb-10 font-bold">Starting at just ₹899 + shipping. Takes 2 minutes to order. Delivered in
+        days.</p>
+      <a href="https://wa.me/918356850938?text=Hi!%20I%20want%20to%20order%20a%20custom%20number%20plate.%20Please%20help%20me%20with%20the%20details."
+        target="_blank" rel="noopener" class="btn-wa px-10 py-4 text-[17px]">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="white">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        Chat with us on WhatsApp
+      </a>
+      <p class="text-gray-600 text-sm mt-5">+91 83568 50938 &nbsp;·&nbsp; Usually replies within minutes</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════════ -->
+  <footer class="py-8 px-5 border-t border-white/[0.06]" style="background:#0d0d0d;">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <img src="logo-sp.png" alt="StudioPlated" style="height:26px; width:auto; object-fit:contain;" />
+      </div>
+      <p class="text-gray-600 text-sm">© 2025 StudioPlated. Custom number plates for room décor. Made in India 🇮🇳</p>
+      <a href="https://wa.me/918356850938" target="_blank" class="text-sm font-semibold" style="color:#25D366;">+91
+        83568 50938</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* Enable staggered entrance animations after first paint */
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          document.documentElement.classList.add('js-anim');
+        });
+      });
+
+
+      /* Generate floating gold particles */
+      var container = document.getElementById('hero-particles');
+      if (!container) return;
+      for (var i = 0; i < 28; i++) {
+        var p = document.createElement('div');
+        p.className = 'gold-particle';
+        var size = 1 + Math.random() * 2.5;
+        p.style.cssText = [
+          'left:' + (4 + Math.random() * 92) + '%',
+          'bottom:' + (Math.random() * 50) + '%',
+          'width:' + size + 'px',
+          'height:' + size + 'px',
+          'animation-delay:' + (Math.random() * 7) + 's',
+          'animation-duration:' + (3.5 + Math.random() * 5.5) + 's',
+          'opacity:0'
+        ].join(';');
+        container.appendChild(p);
+      }
+    })();
+  </script>
+
+  <script>
+    // ── Premium polish: nav-on-scroll, 3D plate tilt, scroll-reveal ──
+    (function () {
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Nav gains depth once the page scrolls past the hero hairline */
+      var nav = document.querySelector('nav');
+      if (nav) {
+        var onScroll = function () {
+          nav.classList.toggle('nav-scrolled', window.scrollY > 12);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      /* Cursor-reactive 3D tilt on the hero plate (desktop pointer only) */
+      var tiltWrap = document.getElementById('hero-tilt-wrap');
+      var tiltTarget = document.getElementById('hero-tilt-target');
+      if (tiltWrap && tiltTarget && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        tiltWrap.addEventListener('mousemove', function (e) {
+          var r = tiltWrap.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - 0.5;
+          var py = (e.clientY - r.top) / r.height - 0.5;
+          tiltTarget.style.setProperty('--rx', (px * 16).toFixed(2) + 'deg');
+          tiltTarget.style.setProperty('--ry', (-py * 16).toFixed(2) + 'deg');
+        });
+        tiltWrap.addEventListener('mouseleave', function () {
+          tiltTarget.style.setProperty('--rx', '0deg');
+          tiltTarget.style.setProperty('--ry', '0deg');
+        });
+      }
+
+      /* Fade + slide sections into view as the user scrolls down the page */
+      var revealEls = document.querySelectorAll('.reveal');
+      if (revealEls.length) {
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+          revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+          revealEls.forEach(function (el) { io.observe(el); });
+        }
+      }
+    })();
+  </script>
+
+  <script>
+    // ── Hero Plate Customizer ──
+    (function () {
+      var PLATE_STYLES = [
+        { id: 'white', label: 'White', bg: '#f4f2ec', border: '#1a1a1a', textColor: '#111111', hasInd: true },
+        { id: 'black', label: 'Black', bg: '#111111', border: '#444444', textColor: '#FFD700', hasInd: false },
+        { id: 'vintage', label: 'Amber', bg: '#c8860a', border: '#8b5e0a', textColor: '#1a0800', hasInd: false },
+        { id: 'navy', label: 'Navy', bg: '#0f1e3d', border: '#1e3a6e', textColor: '#FFD700', hasInd: false },
+        { id: 'red', label: 'Red', bg: '#b91c1c', border: '#7f1d1d', textColor: '#f5f5f5', hasInd: false },
+        { id: 'teal', label: 'Teal', bg: '#0d6b8a', border: '#084f66', textColor: '#e8e8e8', hasInd: false },
+        { id: 'yellow', label: 'Yellow', bg: '#eab308', border: '#a16207', textColor: '#1a1a1a', hasInd: false },
+        { id: 'green', label: 'Green', bg: '#166534', border: '#14532d', textColor: '#f0fdf4', hasInd: false },
+        { id: 'orange', label: 'Orange', bg: '#c2410c', border: '#9a3412', textColor: '#fff7ed', hasInd: false },
+      ];
+
+      // Quick-fill inspiration chips — one click drops sample text into the input
+      var QUICK_TEXTS = ['FERRARI', 'LUCKY 7', 'MY ROOM', 'KING 18'];
+
+      var currentStyle = 'white';
+      var currentText = '';
+      var isBold = false;
+
+      var input = document.getElementById('hp-text-input');
+      var counter = document.getElementById('hp-char-count');
+      var plate = document.getElementById('hp-plate');
+      var ptEl = document.getElementById('hp-pt');
+      var orderBtn = document.getElementById('hp-order-btn');
+      var swatchWrap = document.getElementById('hp-style-swatches');
+      var quickChipWrap = document.getElementById('hp-quick-chips');
+
+      // Build colour swatches (with visible label under each)
+      PLATE_STYLES.forEach(function (s) {
+        var wrap = document.createElement('button');
+        wrap.dataset.sid = s.id;
+        wrap.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;background:transparent;border:none;flex-shrink:0;';
+        wrap.innerHTML =
+          '<span class="swatch-dot" style="display:block;width:34px;height:34px;border-radius:8px;background:' + s.bg + ';border:2.5px solid ' + s.border + ';transition:transform 0.15s,box-shadow 0.15s;"></span>' +
+          '<span style="font-size:9px;font-weight:600;font-family:Inter,sans-serif;letter-spacing:0.5px;color:#555;">' + s.label + '</span>';
+        wrap.addEventListener('click', function () { applyStyle(s.id); });
+        swatchWrap.appendChild(wrap);
+      });
+
+      // Build quick-fill text chips
+      QUICK_TEXTS.forEach(function (t) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = t;
+        btn.style.cssText = 'padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:#555;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all 0.15s;';
+        btn.addEventListener('mouseenter', function () { btn.style.borderColor = 'rgba(255,215,0,0.4)'; btn.style.color = '#FFD700'; });
+        btn.addEventListener('mouseleave', function () { btn.style.borderColor = 'rgba(255,255,255,0.1)'; btn.style.color = '#555'; });
+        btn.addEventListener('click', function () { setText(t); });
+        quickChipWrap.appendChild(btn);
+      });
+
+      function getStyle(id) { return PLATE_STYLES.filter(function (x) { return x.id === id; })[0]; }
+
+      function setText(t) {
+        currentText = t.toUpperCase().slice(0, 12);
+        input.value = currentText;
+        counter.textContent = currentText.length;
+        renderPreview();
+      }
+
+      function applyStyle(id) {
+        currentStyle = id;
+        plate.className = 'plate plate-' + id;
+        plate.style.boxShadow = '0 30px 70px rgba(0,0,0,0.35), 0 0 40px rgba(255,215,0,0.13)';
+
+        // Swatch highlight
+        swatchWrap.querySelectorAll('button').forEach(function (el) {
+          var active = el.dataset.sid === id;
+          var dot = el.querySelector('.swatch-dot');
+          dot.style.transform = active ? 'scale(1.15) translateY(-2px)' : 'scale(1)';
+          dot.style.boxShadow = active ? '0 0 0 2.5px #FFD700' : 'none';
+          el.querySelector('span:last-child').style.color = active ? '#FFD700' : '#555';
+        });
+
+        renderPreview();
+      }
+
+      function renderPreview() {
+        var s = getStyle(currentStyle);
+        var txt = currentText || 'FERRARI';
+        var fw = isBold ? '900' : '700';
+
+        ptEl.textContent = txt;
+        var len = currentText.length;
+        ptEl.style.fontSize = (len <= 6 ? 34 : len <= 9 ? 27 : 21) + 'px';
+        ptEl.style.fontWeight = fw;
+      }
+
+      function buildOrderMsg() {
+        var s = getStyle(currentStyle);
+        var styleName = s ? s.label : 'White';
+        var text = currentText || 'FERRARI';
+        return 'Hi! I want to order a custom number plate from StudioPlated.\n' +
+          'Style: ' + styleName + '\n' +
+          'Text: ' + text + '\nPrice: ₹899 + shipping\nPlease confirm my order.';
+      }
+
+      window.orderWithImage = async function () {
+        var msg = buildOrderMsg();
+        var waUrl = 'https://wa.me/918356850938?text=' + encodeURIComponent(msg);
+        var plateEl = document.getElementById('hp-plate-wrap');
+
+        try {
+          var canvas = await html2canvas(plateEl, {
+            backgroundColor: null,
+            scale: 2,
+            useCORS: true,
+            logging: false
+          });
+          canvas.toBlob(async function (blob) {
+            var file = new File([blob], 'my-plate.png', { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              // Mobile: native share sheet with image + text
+              await navigator.share({ files: [file], text: msg });
+            } else {
+              // Desktop: download image then open WhatsApp
+              var a = document.createElement('a');
+              a.href = URL.createObjectURL(blob);
+              a.download = 'my-plate.png';
+              a.click();
+              window.open(waUrl, '_blank');
+            }
+          }, 'image/png');
+        } catch (e) {
+          // Fallback: just open WhatsApp
+          window.open(waUrl, '_blank');
+        }
+      };
+
+      input.addEventListener('input', function () {
+        this.value = this.value.toUpperCase();
+        currentText = this.value.slice(0, 12);
+        counter.textContent = currentText.length;
+        renderPreview();
+      });
+
+      input.addEventListener('focus', function () { this.style.borderColor = 'rgba(255,215,0,0.45)'; });
+      input.addEventListener('blur', function () { this.style.borderColor = 'rgba(255,255,255,0.1)'; });
+
+      // Bold toggle
+      window.toggleBold = function () {
+        isBold = !isBold;
+        var btn = document.getElementById('hp-bold-toggle');
+        btn.style.background = isBold ? 'rgba(255,215,0,0.1)' : 'transparent';
+        btn.style.borderColor = isBold ? 'rgba(255,215,0,0.5)' : 'rgba(255,255,255,0.12)';
+        btn.style.color = isBold ? '#FFD700' : '#555';
+        renderPreview();
+      };
+
+      // Expose preset loader for gallery click-throughs
+      window.applyPreset = function (styleId, text) {
+        setText(text);
+        applyStyle(styleId);
+      };
+
+      // Init
+      applyStyle('white');
+    })();
+  </script>
+
+  <!-- ═══════════════════════════════════ CINEMATIC HERO SCENE ═══════════════════════════════════ -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    (function () {
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var wrap = document.getElementById('hero-3d-wrap');
+      var canvas = document.getElementById('hero-3d-canvas');
+      var fallback = document.getElementById('hero-3d-fallback');
+      if (!wrap || !canvas || reduceMotion) return; // static gradient fallback stands in
+
+      var scene, camera, renderer, particleLayers = [], ridges = [], nebula;
+      var smoothCam = { x: 0, y: 42, z: 140 };
+      var targetCam = { x: 0, y: 42, z: 140 };
+      var animId;
+
+      function size() {
+        var r = wrap.getBoundingClientRect();
+        return { w: Math.max(r.width, 1), h: Math.max(r.height, 1) };
+      }
+
+      function createParticleLayer(count, radiusMin, radiusMax, depth) {
+        var geometry = new THREE.BufferGeometry();
+        var positions = new Float32Array(count * 3);
+        var colors = new Float32Array(count * 3);
+        var sizes = new Float32Array(count);
+        var color = new THREE.Color();
+
+        for (var i = 0; i < count; i++) {
+          var radius = radiusMin + Math.random() * (radiusMax - radiusMin);
+          var theta = Math.random() * Math.PI * 2;
+          var phi = Math.acos(Math.random() * 2 - 1);
+          positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+          positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta) * 0.4;
+          positions[i * 3 + 2] = radius * Math.cos(phi) - 150;
+
+          var c = Math.random();
+          if (c < 0.55) color.setHSL(0.13, 0.7, 0.55 + Math.random() * 0.25); // gold
+          else if (c < 0.85) color.setHSL(0.09, 0.85, 0.6); // amber
+          else color.setHSL(0, 0, 0.9); // white spark
+          colors[i * 3] = color.r; colors[i * 3 + 1] = color.g; colors[i * 3 + 2] = color.b;
+          sizes[i] = Math.random() * 2 + 0.6;
+        }
+
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+        var material = new THREE.ShaderMaterial({
+          uniforms: { time: { value: 0 }, depth: { value: depth } },
+          vertexShader:
+            'attribute float size; attribute vec3 color; varying vec3 vColor; uniform float time; uniform float depth;' +
+            'void main() {' +
+            '  vColor = color;' +
+            '  vec3 pos = position;' +
+            '  float angle = time * 0.02 * (1.0 - depth * 0.3);' +
+            '  mat2 rot = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));' +
+            '  pos.xz = rot * pos.xz;' +
+            '  vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);' +
+            '  gl_PointSize = size * (260.0 / -mvPosition.z);' +
+            '  gl_Position = projectionMatrix * mvPosition;' +
+            '}',
+          fragmentShader:
+            'varying vec3 vColor;' +
+            'void main() {' +
+            '  float dist = length(gl_PointCoord - vec2(0.5));' +
+            '  if (dist > 0.5) discard;' +
+            '  float opacity = 1.0 - smoothstep(0.0, 0.5, dist);' +
+            '  gl_FragColor = vec4(vColor, opacity * 0.85);' +
+            '}',
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+
+        return new THREE.Points(geometry, material);
+      }
+
+      function createNebula() {
+        var geometry = new THREE.PlaneGeometry(1400, 700, 40, 40);
+        var material = new THREE.ShaderMaterial({
+          uniforms: {
+            time: { value: 0 },
+            color1: { value: new THREE.Color(0x3a2000) },
+            color2: { value: new THREE.Color(0xffb703) },
+            opacity: { value: 0.16 }
+          },
+          vertexShader:
+            'varying vec2 vUv; varying float vElevation; uniform float time;' +
+            'void main() {' +
+            '  vUv = uv; vec3 pos = position;' +
+            '  float elevation = sin(pos.x * 0.01 + time) * cos(pos.y * 0.01 + time) * 8.0;' +
+            '  pos.z += elevation; vElevation = elevation;' +
+            '  gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);' +
+            '}',
+          fragmentShader:
+            'uniform vec3 color1; uniform vec3 color2; uniform float opacity; uniform float time; varying vec2 vUv; varying float vElevation;' +
+            'void main() {' +
+            '  float mixFactor = sin(vUv.x * 6.0 + time) * cos(vUv.y * 6.0 + time);' +
+            '  vec3 color = mix(color1, color2, mixFactor * 0.5 + 0.5);' +
+            '  float alpha = opacity * (1.0 - length(vUv - 0.5) * 1.6);' +
+            '  alpha *= 1.0 + vElevation * 0.01;' +
+            '  gl_FragColor = vec4(color, max(alpha, 0.0));' +
+            '}',
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        });
+        var mesh = new THREE.Mesh(geometry, material);
+        mesh.position.z = -320;
+        return mesh;
+      }
+
+      function createRidges() {
+        var layers = [
+          { distance: -60, height: 26, color: 0x120d05, opacity: 1 },
+          { distance: -110, height: 34, color: 0x2b1c05, opacity: 0.75 },
+          { distance: -170, height: 42, color: 0x4a3308, opacity: 0.5 }
+        ];
+        var out = [];
+        layers.forEach(function (layer) {
+          var points = [];
+          var segments = 40;
+          for (var i = 0; i <= segments; i++) {
+            var x = (i / segments - 0.5) * 900;
+            var y = Math.sin(i * 0.12) * layer.height + Math.sin(i * 0.05) * layer.height * 0.5 +
+              Math.random() * layer.height * 0.15 - 60;
+            points.push(new THREE.Vector2(x, y));
+          }
+          points.push(new THREE.Vector2(4500, -260));
+          points.push(new THREE.Vector2(-4500, -260));
+
+          var shape = new THREE.Shape(points);
+          var geometry = new THREE.ShapeGeometry(shape);
+          var material = new THREE.MeshBasicMaterial({
+            color: layer.color, transparent: true, opacity: layer.opacity, side: THREE.DoubleSide
+          });
+          var mesh = new THREE.Mesh(geometry, material);
+          mesh.position.z = layer.distance;
+          mesh.position.y = layer.distance * 0.35;
+          out.push(mesh);
+        });
+        return out;
+      }
+
+      function createAtmosphere() {
+        var geometry = new THREE.SphereGeometry(420, 24, 24);
+        var material = new THREE.ShaderMaterial({
+          uniforms: { time: { value: 0 } },
+          vertexShader:
+            'varying vec3 vNormal;' +
+            'void main() { vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+          fragmentShader:
+            'varying vec3 vNormal; uniform float time;' +
+            'void main() {' +
+            '  float intensity = pow(0.7 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 2.0);' +
+            '  vec3 atmosphere = vec3(1.0, 0.75, 0.25) * intensity;' +
+            '  float pulse = sin(time * 1.4) * 0.08 + 0.92;' +
+            '  atmosphere *= pulse;' +
+            '  gl_FragColor = vec4(atmosphere, intensity * 0.18);' +
+            '}',
+          side: THREE.BackSide,
+          blending: THREE.AdditiveBlending,
+          transparent: true
+        });
+        return new THREE.Mesh(geometry, material);
+      }
+
+      function init() {
+        try {
+          scene = new THREE.Scene();
+          scene.fog = new THREE.FogExp2(0x050505, 0.0018);
+
+          var s = size();
+          camera = new THREE.PerspectiveCamera(55, s.w / s.h, 0.1, 1500);
+          camera.position.set(smoothCam.x, smoothCam.y, smoothCam.z);
+
+          renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+          renderer.setSize(s.w, s.h);
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 0.85;
+
+          particleLayers = [createParticleLayer(700, 60, 260, 0), createParticleLayer(500, 150, 420, 1)];
+          particleLayers.forEach(function (p) { scene.add(p); });
+
+          nebula = createNebula();
+          scene.add(nebula);
+
+          ridges = createRidges();
+          ridges.forEach(function (m) { scene.add(m); });
+
+          scene.add(createAtmosphere());
+
+          fallback.style.opacity = '0';
+          fallback.style.transition = 'opacity 0.8s ease';
+
+          animate();
+        } catch (e) {
+          // WebGL unavailable — leave gradient fallback visible
+          canvas.style.display = 'none';
+        }
+      }
+
+      function animate() {
+        animId = requestAnimationFrame(animate);
+        var t = performance.now() * 0.001;
+
+        particleLayers.forEach(function (p) { p.material.uniforms.time.value = t; });
+        if (nebula) nebula.material.uniforms.time.value = t * 0.4;
+
+        var ease = 0.06;
+        smoothCam.x += (targetCam.x - smoothCam.x) * ease;
+        smoothCam.y += (targetCam.y - smoothCam.y) * ease;
+        smoothCam.z += (targetCam.z - smoothCam.z) * ease;
+
+        camera.position.x = smoothCam.x + Math.sin(t * 0.08) * 1.5;
+        camera.position.y = smoothCam.y + Math.cos(t * 0.12) * 0.8;
+        camera.position.z = smoothCam.z;
+        camera.lookAt(0, 0, -300);
+
+        renderer.render(scene, camera);
+      }
+
+      function onScroll() {
+        var s = size();
+        var progress = Math.min(Math.max(window.scrollY / s.h, 0), 1);
+        // Wide establishing shot → closer, lower "product" framing as user scrolls the hero away
+        targetCam.x = 0;
+        targetCam.y = 42 - progress * 22;
+        targetCam.z = 140 - progress * 70;
+      }
+
+      function onResize() {
+        if (!renderer || !camera) return;
+        var s = size();
+        camera.aspect = s.w / s.h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(s.w, s.h);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onResize);
+      init();
+
+      window.addEventListener('beforeunload', function () {
+        if (animId) cancelAnimationFrame(animId);
+      });
+    })();
+  </script>
+</body>
+
+</html>
